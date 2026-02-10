@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="UTF-8">
+    <title>Анкети за клубове - Ученически съвет</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        h1 {
+            text-align: center;
+            color: #2c3e50;
+            margin-bottom: 10px;
+            font-size: 32px;
+        }
+        .subtitle {
+            text-align: center;
+            color: #7f8c8d;
+            margin-bottom: 30px;
+            font-size: 18px;
+        }
+        .intro {
+            background: #e3f2fd;
+            border-left: 5px solid #2196f3;
+            padding: 20px;
+            margin-bottom: 30px;
+            border-radius: 8px;
+        }
+        .intro h3 {
+            color: #1976d2;
+            margin-bottom: 10px;
+        }
+        .intro ul {
+            margin-left: 20px;
+            color: #555;
+        }
+        .intro li {
+            margin: 5px 0;
+        }
+        .info-box {
+            background: #e8f5e9;
+            border-left: 5px solid #4caf50;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 8px;
+            font-size: 14px;
+            color: #2e7d32;
+        }
+        .buttons-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 15px;
+            margin-top: 30px;
+        }
+        .club-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 20px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            text-align: left;
+            text-decoration: none;
+            display: block;
+        }
+        .club-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+        }
+        .club-btn .club-name {
+            display: block;
+            font-size: 18px;
+            margin-bottom: 5px;
+        }
+        .club-btn .teacher-name {
+            display: block;
+            font-size: 14px;
+            opacity: 0.9;
+            font-weight: normal;
+        }
+        .footer {
+            margin-top: 40px;
+            text-align: center;
+            color: #7f8c8d;
+            font-size: 14px;
+        }
+        .form-container {
+            display: none;
+            max-width: 700px;
+            margin: 20px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+        }
+        .form-container.active {
+            display: block;
+        }
+        .header { 
+            text-align: center; 
+            padding-bottom: 20px; 
+            margin-bottom: 25px;
+        }
+        .notice { 
+            background: #fff3cd; 
+            border-left: 4px solid #ffc107; 
+            padding: 15px; 
+            margin: 20px 0; 
+            border-radius: 5px;
+            font-size: 13px;
+        }
+        .purpose-box {
+            background: #e3f2fd;
+            border: 2px solid #2196f3;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 8px;
+            text-align: center;
+            font-size: 14px;
+            color: #1565c0;
+            font-weight: 500;
+        }
+        .club-info { 
+            padding: 15px; 
+            border-radius: 8px; 
+            margin: 20px 0;
+            text-align: center;
+        }
+        .day-row {
+            background: #f8f9fa;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 8px;
+            border-left: 4px solid;
+        }
+        .day-row.holiday {
+            background: #ffebee;
+            border-left-color: #e53935 !important;
+            opacity: 0.7;
+        }
+        .day-row.holiday label {
+            color: #c62828;
+            text-decoration: line-through;
+        }
+        .day-row.holiday select {
+            display: none;
+        }
+        .holiday-badge {
+            background: #e53935;
+            color: white;
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-size: 11px;
+            margin-left: 10px;
+        }
+        .day-row label {
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+        .day-row input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            margin-right: 10px;
+        }
+        .day-row input[type="checkbox"]:disabled {
+            cursor: not-allowed;
+        }
+        .day-row select {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+        textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            min-height: 100px;
+            font-family: inherit;
+        }
+        .submit-btn {
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 18px;
+            font-weight: bold;
+            border-radius: 30px;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 20px;
+        }
+        .back-btn {
+            background: #95a5a6;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            font-size: 14px;
+            border-radius: 20px;
+            cursor: pointer;
+            margin-bottom: 20px;
+        }
+        .success-msg {
+            display: none;
+            background: #d4edda;
+            color: #155724;
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+            margin-top: 20px;
+        }
+        #main-page {
+            display: block;
+        }
+        #main-page.hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <!-- Главна страница с бутоните -->
+    <div id="main-page" class="container">
+        <h1>🎓 УЧЕНИЧЕСКИ СЪВЕТ</h1>
+        <div class="subtitle">Анкети за клубове по интереси - Март 2026</div>
+        
+        <div class="intro">
+            <h3>📋 Инструкции за учителите:</h3>
+            <ul>
+                <li>Кликнете върху бутона с името на вашия клуб</li>
+                <li>Попълнете анкетата директно в браузъра</li>
+                <li>Изберете свободни дни и часове</li>
+                <li>Натиснете бутона <strong>"📤 Изпрати анкетата"</strong></li>
+            </ul>
+        </div>
+
+        <div class="info-box">
+            <strong>📅 ВАЖНО:</strong> Тази анкета ще служи като <strong>ориентир за последващите месеци</strong>, за да има яснота кога кой клуб ще се провежда. Моля, попълнете я внимателно!
+        </div>
+
+        <div class="buttons-grid">
+            <button class="club-btn" onclick="showForm(0)">
+                <span class="club-name">"Историческа философия"</span>
+                <span class="teacher-name">Г-н Бутрачков</span>
+            </button>
+            <button class="club-btn" onclick="showForm(1)">
+                <span class="club-name">Азиатска кухня</span>
+                <span class="teacher-name">Г-жа Гьошева</span>
+            </button>
+            <button class="club-btn" onclick="showForm(2)">
+                <span class="club-name">Корейска култура</span>
+                <span class="teacher-name">Г-жа Гьошева</span>
+            </button>
+            <button class="club-btn" onclick="showForm(3)">
+                <span class="club-name">Йога</span>
+                <span class="teacher-name">Г-жа Стефанова</span>
+            </button>
+            <button class="club-btn" onclick="showForm(4)">
+                <span class="club-name">Тренировки</span>
+                <span class="teacher-name">Г-жа Владимирова</span>
+            </button>
+            <button class="club-btn" onclick="showForm(5)">
+                <span class="club-name">"Темите, които ни вълнуват"</span>
+                <span class="teacher-name">Г-жа Т. Иванова</span>
+            </button>
+            <button class="club-btn" onclick="showForm(6)">
+                <span class="club-name">Кино</span>
+                <span class="teacher-name">Г-н Стефанов</span>
+            </button>
+            <button class="club-btn" onclick="showForm(7)">
+                <span class="club-name">Ръкоделия</span>
+                <span class="teacher-name">Г-жа Петрова</span>
+            </button>
+            <button class="club-btn" onclick="showForm(8)">
+                <span class="club-name">Танци</span>
+                <span class="teacher-name">Г-жа Владимирова</span>
+            </button>
+            <button class="club-btn" onclick="showForm(9)">
+                <span class="club-name">Тенис</span>
+                <span class="teacher-name">Г-жа Владимирова и Г-н Николов</span>
+            </button>
+            <button class="club-btn" onclick="showForm(10)">
+                <span class="club-name">Волейбол</span>
+                <span class="teacher-name">Г-жа Владимирова</span>
+            </button>
+            <button class="club-btn" onclick="showForm(11)">
+                <span class="club-name">Шах</span>
+                <span class="teacher-name">Г-н Зарков</span>
+            </button>
+            <button class="club-btn" onclick="showForm(12)">
+                <span class="club-name">Английски</span>
+                <span class="teacher-name">Г-жа Т. Иванова</span>
+            </button>
+        </div>
+
+        <div class="footer">
+            <p>За въпроси: Dara.petrova699@gmail.com</p>
+        </div>
+    </div>
+
+    <!-- Форми за всеки клуб (скрити по подразбиране) -->
+    <div id="form-0" class="form-container">
+        <button class="back-btn" onclick="hideForm(0)">← Обратно</button>
+        <form onsubmit="submitForm(event, 0)">
+            <input type="hidden" name="club" value="Историческа философия">
+            <input type="hidden" name="teacher" value="Г-н Бутрачков">
+            <div class="header" style="border-bottom: 3px solid #e74c3c;">
+                <h1>🎓 УЧЕНИЧЕСКИ СЪВЕТ</h1>
+                <h2 style="color: #e74c3c;">"Историческа философия"</h2>
+                <p>Г-н Бутрачков</p>
+            </div>
+            <div class="notice">
+                <strong>📌 ВАЖНО:</strong> Някои ученици имат по 8 часа | Ученическият съвет е в петък | Мастър клас - четвъртък | Съобразете се с консултациите на учителите
+            </div>
+            <div class="purpose-box">
+                📅 Тази анкета ще служи като <strong>ориентир за последващите месеци</strong>, за да има яснота кога кой клуб ще се провежда.
+            </div>
+            <div id="days-0"></div>
+            <h3>📝 Допълнителни бележки:</h3>
+            <textarea name="notes" placeholder="Други часове или съображения..."></textarea>
+            <button type="submit" class="submit-btn" style="background: #e74c3c;">📤 ИЗПРАТИ АНКЕТАТА</button>
+            <div class="success-msg">✅ Изпратено успешно!</div>
+        </form>
+    </div>
+
+    <div id="form-1" class="form-container">
+        <button class="back-btn" onclick="hideForm(1)">← Обратно</button>
+        <form onsubmit="submitForm(event, 1)">
+            <input type="hidden" name="club" value="Азиатска кухня">
+            <input type="hidden" name="teacher" value="Г-жа Гьошева">
+            <div class="header" style="border-bottom: 3px solid #e67e22;">
+                <h1>🎓 УЧЕНИЧЕСКИ СЪВЕТ</h1>
+                <h2 style="color: #e67e22;">Азиатска кухня</h2>
+                <p>Г-жа Гьошева</p>
+            </div>
+            <div class="notice">
+                <strong>📌 ВАЖНО:</strong> Някои ученици имат по 8 часа | Ученическият съвет е в петък | Мастър клас - четвъртък | Съобразете се с консултациите на учителите
+            </div>
+            <div class="purpose-box">
+                📅 Тази анкета ще служи като <strong>ориентир за последващите месеци</strong>, за да има яснота кога кой клуб ще се провежда.
+            </div>
+            <div id="days-1"></div>
+            <h3>📝 Допълнителни бележки:</h3>
+            <textarea name="notes" placeholder="Други часове или съображения..."></textarea>
+            <button type="submit" class="submit-btn" style="background: #e67e22;">📤 ИЗПРАТИ АНКЕТАТА</button>
+            <div class="success-msg">✅ Изпратено успешно!</div>
+        </form>
+    </div>
+
+    <div id="form-2" class="form-container">
+        <button class="back-btn" onclick="hideForm(2)">← Обратно</button>
+        <form onsubmit="submitForm(event, 2)">
+            <input type="hidden" name="club" value="Корейска култура">
+            <input type="hidden" name="teacher" value="Г-жа Гьошева">
+            <div class="header" style="border-bottom: 3px solid #f39c12;">
+                <h1>🎓 УЧЕНИЧЕСКИ СЪВЕТ</h1>
+                <h2 style="color: #f39c12;">Корейска култура</h2>
+                <p>Г-жа Гьошева</p>
+            </div>
+            <div class="notice">
+                <strong>📌 ВАЖНО:</strong> Някои ученици имат по 8 часа | Ученическият съвет е в петък | Мастър клас - четвъртък | Съобразете се с консултациите на учителите
+            </div>
+            <div class="purpose-box">
+                📅 Тази анкета ще служи като <strong>ориентир за последващите месеци</strong>, за да има яснота кога кой клуб ще се провежда.
+            </div>
+            <div id="days-2"></div>
+            <h3>📝 Допълнителни бележки:</h3>
+            <textarea name="notes" placeholder="Други часове или съображения..."></textarea>
+            <button type="submit" class="submit-btn" style="background: #f39c12;">📤 ИЗПРАТИ АНКЕТАТА</button>
+            <div class="success-msg">✅ Изпратено успешно!</div>
+        </form>
+    </div>
+
+    <div id="form-3" class="form-container">
+        <button class="back-btn" onclick="hideForm(3)">← Обратно</button>
+        <form onsubmit="submitForm(event, 3)">
+            <input type="hidden" name="club" value="Йога">
+            <input type="hidden" name="teacher" value="Г-жа Стефанова">
+            <div class="header" style="border-bottom: 3px solid #27ae60;">
+                <h1>🎓 УЧЕНИЧЕСКИ СЪВЕТ</h1>
+                <h2 style="color: #27ae60;">Йога</h2>
+                <p>Г-жа Стефанова</p>
+            </div>
+            <div class="notice">
+                <strong>📌 ВАЖНО:</strong> Някои ученици имат по 8 часа | Ученическият съвет е в петък | Мастър клас - четвъртък | Съобразете се с консултациите на учителите
+            </div>
+            <div class="purpose-box">
+                📅 Тази анкета ще служи като <strong>ориентир за последващите месеци</strong>, за да има яснота кога кой клуб ще се провежда.
+            </div>
+            <div id="days-3"></div>
+            <h3>📝 Допълнителни бележки:</h3>
+            <textarea name="notes" placeholder="Други часове или съображения..."></textarea>
+            <button type="submit" class="submit-btn" style="background: #27ae60;">📤 ИЗПРАТИ АНКЕТАТА</button>
+            <div class="success-msg">✅ Изпратено успешно!</div>
+        </form>
+    </div>
+
+    <div id="form-4" class="form-container">
+        <button class="back-btn" onclick="hideForm(4)">← Обратно</button>
+        <form onsubmit="submitForm(event, 4)">
+            <input type="hidden" name="club" value="Тренировки">
+            <input type="hidden" name="teacher" value="Г-жа Владимирова">
+            <div class="header" style="border-bottom: 3px solid #16a085;">
+                <h1>🎓 УЧЕНИЧЕСКИ СЪВЕТ</h1>
+                <h2 style="color: #16a085;">Тренировки</h2>
+                <p>Г-жа Владимирова</p>
+            </div>
+            <div class="notice">
+                <strong>📌 ВАЖНО:</strong> Някои ученици имат по 8 часа | Ученическият съвет е в петък | Мастър клас - четвъртък | Съобразете се с консултациите на учителите
+            </div>
+            <div class="purpose-box">
+                📅 Тази анкета ще служи като <strong>ориентир за последващите месеци</strong>, за да има яснота кога кой клуб ще се провежда.
+            </div>
+            <div id="days-4"></div>
+            <h3>📝 Допълнителни бележки:</h3>
+            <textarea name="notes" placeholder="Други часове или съображения..."></textarea>
+            <button type="submit" class="submit-btn" style="background: #16a085;">📤 ИЗПРАТИ АНКЕТАТА</button>
+            <div class="success-msg">✅ Изпратено успешно!</div>
+        </form>
+    </div>
+
+    <div id="form-5" class="form-container">
+        <button class="back-btn" onclick="hideForm(5)">← Обратно</button>
+        <form onsubmit="submitForm(event, 5)">
+            <input type="hidden" name="club" value="Темите, които ни вълнуват">
+            <input type="hidden" name="teacher" value="Г-жа Т. Иванова">
+            <div class="header" style="border-bottom: 3px solid #2980b9;">
+                <h1>🎓 УЧЕНИЧЕСКИ СЪВЕТ</h1>
+                <h2 style="color: #2980b9;">"Темите, които ни вълнуват"</h2>
+                <p>Г-жа Т. Иванова</p>
+            </div>
+            <div class="notice">
+                <strong>📌 ВАЖНО:</strong> Някои ученици имат по 8 часа | Ученическият съвет е в петък | Мастър клас - четвъртък | Съобразете се с консултациите на учителите
+            </div>
+            <div class="purpose-box">
+                📅 Тази анкета ще служи като <strong>ориентир за последващите месеци</strong>, за да има яснота кога кой клуб ще се провежда.
+            </div>
+            <div id="days-5"></div>
+            <h3>📝 Допълнителни бележки:</h3>
+            <textarea name="notes" placeholder="Други часове или съображения..."></textarea>
+            <button type="submit" class="submit-btn" style="background: #2980b9;">📤 ИЗПРАТИ АНКЕТАТА</button>
+            <div class="success-msg">✅ Изпратено успешно!</div>
+        </form>
+    </div>
+
+    <div id="form-6" class="form-container">
+        <button class="back-btn" onclick="hideForm(6)">← Обратно</button>
+        <form onsubmit="submitForm(event, 6)">
+            <input type="hidden" name="club" value="Кино">
+            <input type="hidden" name="teacher" value="Г-н Стефанов">
+            <div class="header" style="border-bottom: 3px solid #8e44ad;">
+                <h1>🎓 УЧЕНИЧЕСКИ СЪВЕТ</h1>
+                <h2 style="color: #8e44ad;">Кино</h2>
+                <p>Г-н Стефанов</p>
+            </div>
+            <div class="notice">
+                <strong>📌 ВАЖНО:</strong> Някои ученици имат по 8 часа | Ученическият съвет е в петък | Мастър клас - четвъртък | Съобразете се с консултациите на учителите
+            </div>
+            <div class="purpose-box">
+                📅 Тази анкета ще служи като <strong>ориентир за последващите месеци</strong>, за да има яснота кога кой клуб ще се провежда.
+            </div>
+            <div id="days-6"></div>
+            <h3>📝 Допълнителни бележки:</h3>
+            <textarea name="notes" placeholder="Други часове или съображения..."></textarea>
+            <button type="submit" class="submit-btn" style="background: #8e44ad;">📤 ИЗПРАТИ АНКЕТАТА</button>
+            <div class="success-msg">✅ Изпратено успешно!</div>
+        </form>
+    </div>
+
+    <div id="form-7" class="form-container">
+        <button class="back-btn" onclick="hideForm(7)">← Обратно</button>
+        <form onsubmit="submitForm(event, 7)">
+            <input type="hidden" name="club" value="Ръкоделия">
+            <input type="hidden" name="teacher" value="Г-жа Петрова">
+            <div class="header" style="border-bottom: 3px solid #9b59b6;">
+                <h1>🎓 УЧЕНИЧЕСКИ СЪВЕТ</h1>
+                <h2 style="color: #9b59b6;">Ръкоделия</h2>
+                <p>Г-жа Петрова</p>
+            </div>
+            <div class="notice">
+                <strong>📌 ВАЖНО:</strong> Някои ученици имат по 8 часа | Ученическият съвет е в петък | Мастър клас - четвъртък | Съобразете се с консултациите на учителите
+            </div>
+            <div class="purpose-box">
+                📅 Тази анкета ще служи като <strong>ориентир за последващите месеци</strong>, за да има яснота кога кой клуб ще се провежда.
+            </div>
+            <div id="days-7"></div>
+            <h3>📝 Допълнителни бележки:</h3>
+            <textarea name="notes" placeholder="Други часове или съображения..."></textarea>
+            <button type="submit" class="submit-btn" style="background: #9b59b6;">📤 ИЗПРАТИ АНКЕТАТА</button>
+            <div class="success-msg">✅ Изпратено успешно!</div>
+        </form>
+    </div>
+
+    <div id="form-8" class="form-container">
+        <button class="back-btn" onclick="hideForm(8)">← Обратно</button>
+        <form onsubmit="submitForm(event, 8)">
+            <input type="hidden" name="club" value="Танци">
+            <input type="hidden" name="teacher" value="Г-жа Владимирова">
+            <div class="header" style="border-bottom: 3px solid #c0392b;">
+                <h1>🎓 УЧЕНИЧЕСКИ СЪВЕТ</h1>
+                <h2 style="color: #c0392b;">Танци</h2>
+                <p>Г-жа Владимирова</p>
+            </div>
+            <div class="notice">
+                <strong>📌 ВАЖНО:</strong> Някои ученици имат по 8 часа | Ученическият съвет е в петък | Мастър клас - четвъртък | Съобразете се с консултациите на учителите
+            </div>
+            <div class="purpose-box">
+                📅 Тази анкета ще служи като <strong>ориентир за последващите месеци</strong>, за да има яснота кога кой клуб ще се провежда.
+            </div>
+            <div id="days-8"></div>
+            <h3>📝 Допълнителни бележки:</h3>
+            <textarea name="notes" placeholder="Други часове или съображения..."></textarea>
+            <button type="submit" class="submit-btn" style="background: #c0392b;">📤 ИЗПРАТИ АНКЕТАТА</button>
+            <div class="success-msg">✅ Изпратено успешно!</div>
+        </form>
+    </div>
+
+    <div id="form-9" class="form-container">
+        <button class="back-btn" onclick="hideForm(9)">← Обратно</button>
+        <form onsubmit="submitForm(event, 9)">
+            <input type="hidden" name="club" value="Тенис">
+            <input type="hidden" name="teacher" value="Г-жа Владимирова и Г-н Николов">
+            <div class="header" style="border-bottom: 3px solid #d35400;">
+                <h1>🎓 УЧЕНИЧЕСКИ СЪВЕТ</h1>
+                <h2 style="color: #d35400;">Тенис</h2>
+                <p>Г-жа Владимирова и Г-н Николов</p>
+            </div>
+            <div class="notice">
+                <strong>📌 ВАЖНО:</strong> Някои ученици имат по 8 часа | Ученическият съвет е в петък | Мастър клас - четвъртък | Съобразете се с консултациите на учителите
+            </div>
+            <div class="purpose-box">
+                📅 Тази анкета ще служи като <strong>ориентир за последващите месеци</strong>, за да има яснота кога кой клуб ще се провежда.
+            </div>
+            <div id="days-9"></div>
+            <h3>📝 Допълнителни бележки:</h3>
+            <textarea name="notes" placeholder="Други часове или съображения..."></textarea>
+            <button type="submit" class="submit-btn" style="background: #d35400;">📤 ИЗПРАТИ АНКЕТАТА</button>
+            <div class="success-msg">✅ Изпратено успешно!</div>
+        </form>
+    </div>
+
+    <div id="form-10" class="form-container">
+        <button class="back-btn" onclick="hideForm(10)">← Обратно</button>
+        <form onsubmit="submitForm(event, 10)">
+            <input type="hidden" name="club" value="Волейбол">
+            <input type="hidden" name="teacher" value="Г-жа Владимирова">
+            <div class="header" style="border-bottom: 3px solid #f1c40f;">
+                <h1>🎓 УЧЕНИЧЕСКИ СЪВЕТ</h1>
+                <h2 style="color: #f1c40f;">Волейбол</h2>
+                <p>Г-жа Владимирова</p>
+            </div>
+            <div class="notice">
+                <strong>📌 ВАЖНО:</strong> Някои ученици имат по 8 часа | Ученическият съвет е в петък | Мастър клас - четвъртък | Съобразете се с консултациите на учителите
+            </div>
+            <div class="purpose-box">
+                📅 Тази анкета ще служи като <strong>ориентир за последващите месеци</strong>, за да има яснота кога кой клуб ще се провежда.
+            </div>
+            <div id="days-10"></div>
+            <h3>📝 Допълнителни бележки:</h3>
+            <textarea name="notes" placeholder="Други часове или съображения..."></textarea>
+            <button type="submit" class="submit-btn" style="background: #f1c40f; color: #333;">📤 ИЗПРАТИ АНКЕТАТА</button>
+            <div class="success-msg">✅ Изпратено успешно!</div>
+        </form>
+    </div>
+
+    <div id="form-11" class="form-container">
+        <button class="back-btn" onclick="hideForm(11)">← Обратно</button>
+        <form onsubmit="submitForm(event, 11)">
+            <input type="hidden" name="club" value="Шах">
+            <input type="hidden" name="teacher" value="Г-н Зарков">
+            <div class="header" style="border-bottom: 3px solid #34495e;">
+                <h1>🎓 УЧЕНИЧЕСКИ СЪВЕТ</h1>
+                <h2 style="color: #34495e;">Шах</h2>
+                <p>Г-н Зарков</p>
+            </div>
+            <div class="notice">
+                <strong>📌 ВАЖНО:</strong> Някои ученици имат по 8 часа | Ученическият съвет е в петък | Мастър клас - четвъртък | Съобразете се с консултациите на учителите
+            </div>
+            <div class="purpose-box">
+                📅 Тази анкета ще служи като <strong>ориентир за последващите месеци</strong>, за да има яснота кога кой клуб ще се провежда.
+            </div>
+            <div id="days-11"></div>
+            <h3>📝 Допълнителни бележки:</h3>
+            <textarea name="notes" placeholder="Други часове или съображения..."></textarea>
+            <button type="submit" class="submit-btn" style="background: #34495e;">📤 ИЗПРАТИ АНКЕТАТА</button>
+            <div class="success-msg">✅ Изпратено успешно!</div>
+        </form>
+    </div>
+
+    <div id="form-12" class="form-container">
+        <button class="back-btn" onclick="hideForm(12)">← Обратно</button>
+        <form onsubmit="submitForm(event, 12)">
+            <input type="hidden" name="club" value="Английски">
+            <input type="hidden" name="teacher" value="Г-жа Т. Иванова">
+            <div class="header" style="border-bottom: 3px solid #2c3e50;">
+                <h1>🎓 УЧЕНИЧЕСКИ СЪВЕТ</h1>
+                <h2 style="color: #2c3e50;">Английски</h2>
+                <p>Г-жа Т. Иванова</p>
+            </div>
+            <div class="notice">
+                <strong>📌 ВАЖНО:</strong> Някои ученици имат по 8 часа | Ученическият съвет е в петък | Мастър клас - четвъртък | Съобразете се с консултациите на учителите
+            </div>
+            <div class="purpose-box">
+                📅 Тази анкета ще служи като <strong>ориентир за последващите месеци</strong>, за да има яснота кога кой клуб ще се провежда.
+            </div>
+            <div id="days-12"></div>
+            <h3>📝 Допълнителни бележки:</h3>
+            <textarea name="notes" placeholder="Други часове или съображения..."></textarea>
+            <button type="submit" class="submit-btn" style="background: #2c3e50;">📤 ИЗПРАТИ АНКЕТАТА</button>
+            <div class="success-msg">✅ Изпратено успешно!</div>
+        </form>
+    </div>
+
+    <script>
+        const colors = ['#e74c3c', '#e67e22', '#f39c12', '#27ae60', '#16a085', '#2980b9', '#8e44ad', '#9b59b6', '#c0392b', '#d35400', '#f1c40f', '#34495e', '#2c3e50'];
+        
+        const workDays = [
+            { date: '2', day: 'Понеделник', fullDate: '02.03.2026', holiday: true, reason: '3-ти март - Национален празник (почивен)' },
+            { date: '3', day: 'Вторник', fullDate: '03.03.2026', holiday: true, reason: 'Национален празник на България' },
+            { date: '4', day: 'Сряда', fullDate: '04.03.2026', holiday: false },
+            { date: '5', day: 'Четвъртък', fullDate: '05.03.2026', holiday: false },
+            { date: '6', day: 'Петък', fullDate: '06.03.2026', holiday: false },
+            { date: '9', day: 'Понеделник', fullDate: '09.03.2026', holiday: false },
+            { date: '10', day: 'Вторник', fullDate: '10.03.2026', holiday: false },
+            { date: '11', day: 'Сряда', fullDate: '11.03.2026', holiday: false },
+            { date: '12', day: 'Четвъртък', fullDate: '12.03.2026', holiday: false },
+            { date: '13', day: 'Петък', fullDate: '13.03.2026', holiday: false },
+            { date: '16', day: 'Понеделник', fullDate: '16.03.2026', holiday: false },
+            { date: '17', day: 'Вторник', fullDate: '17.03.2026', holiday: false },
+            { date: '18', day: 'Сряда', fullDate: '18.03.2026', holiday: false },
+            { date: '19', day: 'Четвъртък', fullDate: '19.03.2026', holiday: false },
+            { date: '20', day: 'Петък', fullDate: '20.03.2026', holiday: false },
+            { date: '23', day: 'Понеделник', fullDate: '23.03.2026', holiday: false },
+            { date: '24', day: 'Вторник', fullDate: '24.03.2026', holiday: false },
+            { date: '25', day: 'Сряда', fullDate: '25.03.2026', holiday: false },
+            { date: '26', day: 'Четвъртък', fullDate: '26.03.2026', holiday: false },
+            { date: '27', day: 'Петък', fullDate: '27.03.2026', holiday: false },
+            { date: '30', day: 'Понеделник', fullDate: '30.03.2026', holiday: false },
+            { date: '31', day: 'Вторник', fullDate: '31.03.2026', holiday: false }
+        ];
+
+        // Генерираме дните за всяка форма
+        for (let i = 0; i < 13; i++) {
+            const container = document.getElementById(`days-${i}`);
+            const color = colors[i];
+            
+            let html = '<h3 style="margin-bottom: 15px;">📅 Изберете свободни дни и часове:</h3>';
+            html += '<p style="font-size: 13px; color: #666; margin-bottom: 15px;">✅ Маркирайте дните, в които може да проведете клуб</p>';
+            
+            workDays.forEach((d, idx) => {
+                if (d.holiday) {
+                    html += `
+                        <div class="day-row holiday" style="border-left-color: #e53935;">
+                            <label>
+                                <input type="checkbox" disabled title="Почивен ден">
+                                <strong>${d.date} март - ${d.day}</strong>
+                                <span class="holiday-badge">ПОЧИВЕН ДЕН</span>
+                            </label>
+                            <p style="font-size: 12px; color: #c62828; margin-top: 5px; font-style: italic;">${d.reason}</p>
+                        </div>
+                    `;
+                } else {
+                    html += `
+                        <div class="day-row" style="border-left-color: ${color};">
+                            <label>
+                                <input type="checkbox" name="day_${d.date}" value="${d.fullDate} (${d.day})" 
+                                       onchange="document.getElementById('time_${i}_${d.date}').disabled = !this.checked">
+                                <strong>${d.date} март - ${d.day}</strong>
+                            </label>
+                            <select id="time_${i}_${d.date}" name="time_${d.date}" disabled style="width: 100%; padding: 8px; border: 1px solid #ddd; border-radius: 4px;">
+                                <option value="">Изберете час...</option>
+                                <option value="13:00-14:00">13:00-14:00</option>
+                                <option value="14:00-15:00">14:00-15:00</option>
+                                <option value="15:00-16:00">15:00-16:00</option>
+                                <option value="16:00-17:00">16:00-17:00</option>
+                                <option value="Друг (в бележките)">Друг (ще опиша в бележките)</option>
+                            </select>
+                        </div>
+                    `;
+                }
+            });
+            
+            container.innerHTML = html;
+        }
+
+        function showForm(index) {
+            document.getElementById('main-page').classList.add('hidden');
+            document.getElementById(`form-${index}`).classList.add('active');
+            window.scrollTo(0, 0);
+        }
+
+        function hideForm(index) {
+            document.getElementById(`form-${index}`).classList.remove('active');
+            document.getElementById('main-page').classList.remove('hidden');
+            window.scrollTo(0, 0);
+        }
+
+        function submitForm(event, index) {
+            event.preventDefault();
+            const form = event.target;
+            const formData = new FormData(form);
+            
+            fetch('https://formspree.io/f/mwvnkewz', {
+                method: 'POST',
+                body: formData,
+                headers: {
+                    'Accept': 'application/json'
+                }
+            }).then(response => {
+                if (response.ok) {
+                    form.querySelector('.success-msg').style.display = 'block';
+                    form.reset();
+                    form.querySelectorAll('select').forEach(s => s.disabled = true);
+                    setTimeout(() => {
+                        hideForm(index);
+                        form.querySelector('.success-msg').style.display = 'none';
+                    }, 2000);
+                } else {
+                    alert('Грешка при изпращане. Опитайте отново.');
+                }
+            }).catch(error => {
+                alert('Грешка при изпращане. Проверете интернет връзката.');
+            });
+        }
+    </script>
+</body>
+</html>
